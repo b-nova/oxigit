@@ -46,7 +46,7 @@ jobs:
           targets: wasm32-unknown-unknown
       - uses: Swatinem/rust-cache@v2
       - name: Install cargo-leptos
-        run: cargo install cargo-leptos
+        run: cargo install cargo-leptos --version 0.3.13 --locked
       - run: cargo leptos build --release
 
   docker:

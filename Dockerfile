@@ -1,10 +1,12 @@
 FROM rust:1.94-bookworm AS builder
 
-# Install wasm target
-RUN rustup target add wasm32-unknown-unknown
-RUN cargo install cargo-leptos --locked
-
 WORKDIR /app
+# The project's toolchain (rust-toolchain.toml: stable, with the wasm target) builds cargo-leptos too, as in CI:
+# newer cargo-leptos releases need a newer rustc than the base image's.
+COPY rust-toolchain.toml .
+RUN rustup toolchain install
+RUN cargo install cargo-leptos --version 0.3.13 --locked
+
 COPY . .
 
 ARG SAAS_BUILD=false

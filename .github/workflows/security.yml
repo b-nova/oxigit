@@ -1,0 +1,13 @@
+name: Security
+
+# The security dashboard's pull request check. The job is in b-nova/product-dashboard
+# (.github/workflows/security-check.yml). A public repository gets no fix agent: anyone can write an issue there.
+on:
+  pull_request:
+
+jobs:
+  check:
+    permissions:
+      contents: read
+      pull-requests: write
+    uses: b-nova/product-dashboard/.github/workflows/security-check.yml@main
